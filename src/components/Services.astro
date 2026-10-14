@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import { whatsapp } from '../data/site.js';
+
+const services = [
+  {
+    icon: 'monitor',
+    name: 'Páginas web',
+    text: 'Tu empresa abierta al mundo, con un sitio claro y adaptable a celulares.',
+    includes: 'Web empresarial · Tiendas virtuales · Aulas virtuales',
+  },
+  {
+    icon: 'megaphone',
+    name: 'Redes sociales',
+    text: 'Dale a tu marca una voz consistente y contenido pensado para su público.',
+    includes: 'Gestión de redes · Diseño de publicaciones · Contenido',
+  },
+  {
+    icon: 'clapperboard',
+    name: 'Diseño y audiovisual',
+    text: 'Presenta tus productos y servicios con piezas que se entienden y se recuerdan.',
+    includes: 'Brochures · Catálogos · Videos corporativos',
+  },
+];
+---
+
+<section class="services" id="servicios" aria-labelledby="services-title">
+  <div class="container">
+    <div class="services-head">
+      <h2 id="services-title" class="title-lg">
+        Todo lo que tu marca <br />
+        necesita para avanzar.
+      </h2>
+      <p class="lead">
+        Una presencia digital coherente, desde tu página web hasta el contenido
+        que compartes cada día.
+      </p>
+    </div>
+    <ul class="services-grid">
+      {services.map((service) => (
+        <li class="service">
+          <Icon name={service.icon} class="service-icon" />
+          <h3>{service.name}</h3>
+          <p class="service-text">{service.text}</p>
+          <p class="service-includes">{service.includes}</p>
+          <a
+            class="text-link strong"
+            href={whatsapp(service.name)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consultar servicio ↗
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

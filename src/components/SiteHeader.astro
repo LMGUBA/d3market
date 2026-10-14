@@ -1,0 +1,126 @@
+---
+import Icon from './Icon.astro';
+import {
+  directory,
+  phone,
+  phoneLabel,
+  promoLinks,
+  sectionLinks,
+  whatsapp,
+} from '../data/site.js';
+---
+
+<header class="site-header">
+  <div class="container topbar">
+    <a class="brand" href="#inicio" aria-label="D3 Market Soluciones, inicio">
+      <img
+        src="/assets/logo-d3.webp"
+        alt="D3 Market Soluciones, agencia de marketing digital"
+        width="400"
+        height="126"
+      />
+    </a>
+    <a class="sales" href={`tel:+${phone}`}>
+      <Icon name="headset" class="sales-icon" />
+      <span>
+        <small>Ventas 24/7</small>
+        <strong>{phoneLabel}</strong>
+      </span>
+    </a>
+    <a
+      class="button button-blue topbar-cta"
+      href={whatsapp()}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Hablemos de tu proyecto <Icon name="arrow-up-right" />
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Ocultar navegación"
+      aria-expanded="true"
+      aria-controls="section-nav"
+    >
+      <Icon name="menu" />
+    </button>
+  </div>
+
+  <nav id="section-nav" class="section-nav" aria-label="Navegación principal">
+    <div class="container section-nav-inner">
+      <div class="dropdown dropdown-services">
+        <button
+          class="services-pill"
+          type="button"
+          aria-expanded="false"
+          aria-controls="services-menu"
+        >
+          <Icon name="menu" />
+          <span>Nuestros servicios</span>
+          <Icon name="chevron-down" class="chevron" />
+        </button>
+        <div id="services-menu" class="dropdown-panel services-panel" hidden>
+          {directory.map((group) => (
+            <div>
+              <p class="dropdown-title">{group.title}</p>
+              <ul>
+                {group.items.map((item) => (
+                  <li>
+                    <a
+                      href={whatsapp(item)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {item}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <a class="dropdown-all" href="#servicios">
+            Ver todos los servicios <Icon name="arrow-up-right" />
+          </a>
+        </div>
+      </div>
+
+      <ul class="section-links">
+        {sectionLinks.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+        <li class="mobile-only">
+          <a href="#planes">Promociones</a>
+        </li>
+      </ul>
+
+      <div class="dropdown dropdown-promos">
+        <button
+          class="promo-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="promo-menu"
+        >
+          <Icon name="badge-percent" class="promo-icon" />
+          <span>Promoción de planes</span>
+          <Icon name="chevron-down" class="chevron" />
+        </button>
+        <div id="promo-menu" class="dropdown-panel promo-panel" hidden>
+          <ul>
+            {promoLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <a class="sales sales-mobile" href={`tel:+${phone}`}>
+        <Icon name="headset" />
+        Ventas 24/7 · {phoneLabel}
+      </a>
+    </div>
+  </nav>
+</header>

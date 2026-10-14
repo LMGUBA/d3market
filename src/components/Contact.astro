@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import { phone, phoneLabel, whatsapp } from '../data/site.js';
+---
+
+<section class="contact" id="contacto" aria-labelledby="contact-title">
+  <div class="container contact-inner">
+    <h2 id="contact-title" class="title-contact">
+      Hagamos que tu negocio <br />
+      se vea tan bien como trabaja.
+    </h2>
+    <p class="lead">
+      Cuéntanos qué tienes en mente y encontremos el servicio que encaja
+      contigo.
+    </p>
+    <a
+      class="button button-yellow contact-button"
+      href={whatsapp()}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <Icon name="message-circle" />
+      Conversemos por WhatsApp
+    </a>
+    <a class="contact-phone" href={`tel:+${phone}`}>
+      {phoneLabel}
+    </a>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import { dockLinks, whatsapp } from '../data/site.js';
+---
+
+<div class="section-dock" aria-hidden="true" inert>
+  <div class="container dock-inner">
+    <a
+      class="dock-logo"
+      href="#inicio"
+      aria-label="D3 Market Soluciones, inicio"
+    >
+      <img src="/assets/logo-d3.webp" alt="" width="400" height="126" />
+    </a>
+    <nav class="dock-nav" aria-label="Secciones de la página">
+      <span class="dock-indicator" aria-hidden="true"></span>
+      <ul class="dock-links">
+        {dockLinks.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a
+      class="button button-yellow dock-cta"
+      href={whatsapp('una cotización')}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Cotizar <Icon name="arrow-up-right" />
+    </a>
+  </div>
+  <div class="dock-progress" aria-hidden="true">
+    <span></span>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import { contactChannels } from '../data/site.js';
+---
+
+<div class="contact-fab">
+  <ul id="contact-fab-menu" class="contact-fab-menu" inert>
+    {contactChannels.map((channel, index) => {
+      const content = (
+        <>
+          <span class="contact-fab-text">
+            <strong>{channel.label}</strong>
+            <small>{channel.detail}</small>
+          </span>
+          <span class="contact-fab-icon">
+            <Icon name={channel.icon} />
+          </span>
+        </>
+      );
+      const style = `--i: ${contactChannels.length - 1 - index}`;
+      return (
+        <li style={style}>
+          {channel.action ? (
+            <button
+              class={`contact-fab-option is-${channel.id}`}
+              type="button"
+              data-action={channel.action}
+            >
+              {content}
+            </button>
+          ) : (
+            <a
+              class={`contact-fab-option is-${channel.id}`}
+              href={channel.href}
+              {...(channel.external && {
+                target: '_blank',
+                rel: 'noopener noreferrer',
+              })}
+            >
+              {content}
+            </a>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+  <button
+    class="contact-fab-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="contact-fab-menu"
+    aria-label="Abrir opciones de contacto"
+  >
+    <Icon name="message-circle" class="fab-open" />
+    <Icon name="x" class="fab-close" />
+  </button>
+</div>

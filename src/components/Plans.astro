@@ -1,0 +1,206 @@
+---
+import Icon from './Icon.astro';
+import { whatsapp } from '../data/site.js';
+
+const plans = [
+  {
+    icon: 'monitor',
+    name: 'Estándar',
+    saving: 'Ahorra S/ 250',
+    before: 'S/ 750',
+    price: 'S/ 500',
+    use: 'Para comenzar con una presencia profesional.',
+    detail: 'Página web para presentar tu empresa',
+  },
+  {
+    icon: 'briefcase-business',
+    name: 'Empresarial',
+    saving: 'Ahorra S/ 400',
+    before: 'S/ 1,250',
+    price: 'S/ 850',
+    use: 'Para mostrar tu negocio con más detalle.',
+    detail: 'Página web orientada a tus servicios',
+    featured: true,
+  },
+  {
+    icon: 'shopping-bag',
+    name: 'Tienda virtual',
+    saving: 'Ahorra S/ 800',
+    before: 'S/ 2,150',
+    price: 'S/ 1,350',
+    use: 'Para llevar tus productos a internet.',
+    detail: 'Una tienda online para tu catálogo',
+  },
+];
+
+const webPromos = [
+  {
+    name: 'Estándar',
+    text: 'Una presentación digital para tu empresa.',
+    image: '/assets/promo-web-estandar.webp',
+    alt: 'Promoción original de D3 Market: página web estándar con dominio, hosting y correos corporativos',
+  },
+  {
+    name: 'Empresarial',
+    text: 'Más espacio para mostrar tus servicios.',
+    image: '/assets/promo-web-empresarial.webp',
+    alt: 'Promoción original de D3 Market: página web empresarial con libro de reclamaciones y correos corporativos',
+  },
+  {
+    name: 'Tienda virtual',
+    text: 'Tu catálogo de productos en internet.',
+    image: '/assets/promo-tienda-virtual.webp',
+    alt: 'Promoción original de D3 Market: tienda virtual con catálogo de productos',
+  },
+];
+
+const brochures = [
+  {
+    name: 'Brochure Empresarial',
+    before: 'S/ 220',
+    price: 'S/ 185',
+    image: '/assets/brochure-empresarial.webp',
+    alt: 'Promoción original de D3 Market: diseño de brochure empresarial con hoja membretada',
+  },
+  {
+    name: 'Brochure Estándar',
+    before: 'S/ 180',
+    price: 'S/ 150',
+    image: '/assets/brochure-estandar.webp',
+    alt: 'Promoción original de D3 Market: diseño de brochure estándar',
+  },
+];
+---
+
+<section class="plans" id="planes" aria-labelledby="plans-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Promoción de planes</p>
+      <h2 id="plans-title" class="title-lg">
+        Planes que hacen despegar tu web.
+      </h2>
+      <p class="lead">
+        Una inversión clara para comenzar, crecer o vender online. Encuentra el
+        plan para tu negocio.
+      </p>
+    </div>
+
+    <ul class="plan-grid">
+      {plans.map((plan) => (
+        <li class:list={['plan', { 'plan-featured': plan.featured }]}>
+          <div class="plan-top">
+            <Icon name={plan.icon} class="plan-icon" />
+            <span class="plan-saving">{plan.saving}</span>
+          </div>
+          <h3>{plan.name}</h3>
+          <p class="plan-before">
+            <span class="visually-hidden">Precio anterior: </span>
+            <s>{plan.before}</s>
+          </p>
+          <p class="plan-price">
+            <span class="visually-hidden">Precio promocional: </span>
+            <span data-count={plan.price}>{plan.price}</span>
+          </p>
+          <p class="plan-use">{plan.use}</p>
+          <ul class="plan-list">
+            <li>
+              <Icon name="check" />
+              {plan.detail}
+            </li>
+            <li>
+              <Icon name="check" />
+              Definimos el alcance contigo
+            </li>
+          </ul>
+          <a
+            class="plan-cta"
+            href={whatsapp(`el plan web ${plan.name} (${plan.price})`)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consultar este plan <Icon name="arrow-up-right" />
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="promo-block" id="promociones-web">
+      <h3 class="title-sm">Promociones de páginas web</h3>
+      <p class="promo-lead">
+        Conoce las propuestas y materiales incluidos en las promociones
+        originales de D3.
+      </p>
+      <ul class="promo-grid">
+        {webPromos.map((promo) => (
+          <li class="promo-card">
+            <img
+              src={promo.image}
+              alt={promo.alt}
+              width="720"
+              height="720"
+              loading="lazy"
+            />
+            <h4>{promo.name}</h4>
+            <p>{promo.text}</p>
+            <a
+              class="text-link strong"
+              href={whatsapp(`la promoción de página web ${promo.name}`)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Consultar promoción ↗
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="promo-block" id="promociones-brochure">
+      <h3 class="title-sm">Promociones de brochures</h3>
+      <p class="promo-lead">
+        Presenta tu empresa y tus servicios con materiales que acompañen tu
+        presencia digital.
+      </p>
+      <ul class="brochure-grid">
+        {brochures.map((item) => (
+          <li class="brochure-card">
+            <img
+              src={item.image}
+              alt={item.alt}
+              width="720"
+              height="720"
+              loading="lazy"
+            />
+            <div class="brochure-body">
+              <h4>{item.name}</h4>
+              <p class="plan-before">
+                <span class="visually-hidden">Precio anterior: </span>
+                <s>{item.before}</s>
+              </p>
+              <p class="brochure-price">
+                <span class="visually-hidden">Precio promocional: </span>
+                <span data-count={item.price}>{item.price}</span>
+              </p>
+              <p class="brochure-text">
+                Diseño de brochure para presentar tu empresa y lo que ofrece.
+              </p>
+              <a
+                class="plan-cta"
+                href={whatsapp(`la promoción ${item.name} (${item.price})`)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Consultar promoción <Icon name="arrow-up-right" />
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <p class="conditions">
+      Precios promocionales publicados en la web actual. Consulta vigencia,
+      disponibilidad y alcance del servicio.
+    </p>
+  </div>
+</section>

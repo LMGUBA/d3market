@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import { chatbotWebhook, whatsapp } from '../data/site.js';
+---
+
+<section
+  id="chatbot"
+  class="chatbot"
+  aria-labelledby="chatbot-title"
+  data-webhook={chatbotWebhook}
+  data-fallback={whatsapp('una consulta desde el asistente virtual')}
+  hidden
+>
+  <header class="chatbot-head">
+    <span class="chatbot-avatar">
+      <Icon name="bot" />
+    </span>
+    <div class="chatbot-heading">
+      <h2 id="chatbot-title">Asistente D3 Market</h2>
+      <p class="chatbot-status">
+        <span aria-hidden="true"></span> En línea
+      </p>
+    </div>
+    <button class="chatbot-close" type="button" aria-label="Cerrar asistente">
+      <Icon name="x" />
+    </button>
+  </header>
+
+  <ol class="chatbot-messages" aria-live="polite" aria-relevant="additions">
+    <li class="chatbot-message is-bot">
+      ¡Hola! 👋 Soy el asistente de D3 Market Soluciones. Cuéntame qué necesitas
+      para tu negocio: páginas web, redes sociales, diseño o video.
+    </li>
+  </ol>
+
+  <form class="chatbot-form">
+    <label class="visually-hidden" for="chatbot-input">
+      Escribe tu mensaje
+    </label>
+    <textarea
+      id="chatbot-input"
+      name="message"
+      rows="1"
+      maxlength="1000"
+      placeholder="Escribe tu mensaje…"
+      autocomplete="off"
+      required
+    ></textarea>
+    <button class="chatbot-send" type="submit" aria-label="Enviar mensaje">
+      <Icon name="arrow-up-right" />
+    </button>
+  </form>
+</section>

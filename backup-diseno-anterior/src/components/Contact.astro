@@ -1,0 +1,132 @@
+<section class="contact section" id="contacto" aria-labelledby="contact-title">
+  <div class="container contact-grid">
+    <div class="contact-copy">
+      <p class="contact-kicker">
+        <span></span>Las buenas ideas empiezan conversando
+      </p>
+      <h2 id="contact-title">
+        Tu próximo proyecto
+        <br />
+        empieza con un
+        <br />
+        <span>hola.</span>
+        <svg aria-hidden="true">
+          <use href="#spark" />
+        </svg>
+      </h2>
+      <p>
+        Cuéntanos qué tienes en mente. Te ayudamos a encontrar la solución
+        digital para tu negocio.
+      </p>
+      <div class="contact-links">
+        <a href="tel:+51940013168">
+          <svg class="icon">
+            <use href="#phone" />
+          </svg>
+          <span>
+            <small>Llámanos</small>+51 940 013 168
+          </span>
+        </a>
+        <a href="mailto:ventas@d3marketsoluciones.com">
+          <svg class="icon">
+            <use href="#mail" />
+          </svg>
+          <span>
+            <small>Escríbenos</small>ventas@d3marketsoluciones.com
+          </span>
+        </a>
+      </div>
+    </div>
+    <form class="contact-form" id="project-form">
+      <h3>Hablemos de tu idea.</h3>
+      <p>Unos detalles para empezar la conversación.</p>
+      <div class="form-row">
+        <div class="field">
+          <label for="name">
+            Tu nombre <span aria-hidden="true">*</span>
+          </label>
+          <input
+            id="name"
+            name="name"
+            placeholder="¿Cómo te llamas?"
+            autocomplete="name"
+            required
+            maxlength="80"
+          />
+        </div>
+        <div class="field">
+          <label for="company">
+            Tu empresa <span class="optional">(opcional)</span>
+          </label>
+          <input
+            id="company"
+            name="company"
+            placeholder="Nombre de tu negocio"
+            autocomplete="organization"
+            maxlength="100"
+          />
+        </div>
+      </div>
+      <div class="field">
+        <label for="interest">
+          ¿Qué necesitas? <span aria-hidden="true">*</span>
+        </label>
+        <select id="interest" name="interest" required>
+          <option value="">Selecciona un servicio</option>
+          <option>Páginas web</option>
+          <option>Plan Web Estándar</option>
+          <option>Plan Web Empresarial</option>
+          <option>Plan Tienda Virtual</option>
+          <option>Redes sociales</option>
+          <option>Diseño gráfico</option>
+          <option>Contenido audiovisual</option>
+          <option>Un proyecto a medida</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">
+          Cuéntanos un poco más <span class="optional">(opcional)</span>
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          rows="3"
+          placeholder="¿Qué te gustaría crear para tu marca?"
+          maxlength="1200"
+        ></textarea>
+      </div>
+      <button class="button form-submit" type="submit">
+        <svg class="icon">
+          <use href="#whatsapp" />
+        </svg>
+        Continuar en WhatsApp{' '}
+        <svg class="icon">
+          <use href="#arrow-up" />
+        </svg>
+      </button>
+      <p class="form-note">
+        Se abrirá WhatsApp con tu consulta preparada. Tú decides cuándo
+        enviarla.
+      </p>
+      <p
+        id="form-status"
+        class="form-status"
+        role="status"
+        aria-live="polite"
+      ></p>
+      <noscript>
+        <p>
+          Puedes{' '}
+          <a
+            href="https://wa.me/51940013168"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            contactarnos directamente por WhatsApp
+          </a>
+          .
+        </p>
+      </noscript>
+    </form>
+  </div>
+</section>

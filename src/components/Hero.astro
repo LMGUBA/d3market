@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import { whatsapp } from '../data/site.js';
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Desde Huancayo, para todo el Perú</p>
+      <h1 id="hero-title">
+        <span class="hero-word" style="--w: 0">Haz</span>{' '}
+        <span class="hero-word" style="--w: 1">que</span>{' '}
+        <span class="hero-word" style="--w: 2">tu</span>{' '}
+        <span class="hero-word" style="--w: 3">negocio</span>{' '}
+        <br class="br-desktop" />
+        <span class="hero-word" style="--w: 4">destaque</span>{' '}
+        <span class="hero-word" style="--w: 5">en</span>{' '}
+        <span class="hero-word hero-highlight" style="--w: 6">digital.</span>
+      </h1>
+      <p class="hero-lead">
+        Creamos páginas web, contenido y estrategias de redes sociales para que
+        tu empresa se vea profesional y conecte con más clientes.
+      </p>
+      <div class="hero-actions">
+        <a
+          class="button button-yellow"
+          href={whatsapp('una cotización')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Cotizar por WhatsApp <Icon name="arrow-up-right" />
+        </a>
+        <a class="text-link" href="#servicios">
+          Explorar servicios →
+        </a>
+      </div>
+      <p class="hero-note">
+        <Icon name="circle-check" />
+        Atención personalizada para cada proyecto
+      </p>
+    </div>
+    <div class="hero-media">
+      <img
+        src="/assets/hero-dispositivos.webp"
+        alt="Sitio web de JKM Proyectos Eléctricos diseñado por D3 Market, mostrado en laptop, tablet y celular"
+        width="700"
+        height="411"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,78 @@
+---
+import Icon from './Icon.astro';
+import { blogUrl } from '../data/site.js';
+
+const articles = [
+  {
+    icon: 'megaphone',
+    category: 'Redes sociales',
+    title: 'Cómo dar coherencia a tu marca en redes',
+    text: 'Organiza el tono, los mensajes y la identidad visual de tus publicaciones.',
+  },
+  {
+    icon: 'book-open',
+    category: 'Contenido visual',
+    title: 'Brochure o catálogo: ¿cuál necesitas?',
+    text: 'Elige el formato adecuado para presentar tu empresa o tus productos.',
+  },
+];
+---
+
+<section class="blog" id="blog" aria-labelledby="blog-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Blog</p>
+      <h2 id="blog-title" class="title-lg">
+        Ideas para hacer crecer <br />
+        tu presencia digital.
+      </h2>
+      <p class="promo-lead">
+        Recursos sobre páginas web, redes sociales y contenido para tu empresa.
+      </p>
+    </div>
+    <div class="blog-grid">
+      <article class="blog-featured">
+        <Icon name="panels-top-left" class="blog-featured-icon" />
+        <p class="blog-featured-category">Diseño web</p>
+        <h3>
+          ¿Qué necesita la web <br />
+          de tu empresa?
+        </h3>
+        <p class="blog-featured-text">
+          Una estructura clara, información útil y contacto visible son el punto
+          de partida.
+        </p>
+        <a
+          class="text-link strong"
+          href={blogUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Explorar la guía ↗
+        </a>
+      </article>
+      <ul class="blog-list">
+        {articles.map((article) => (
+          <li>
+            <article>
+              <p class="blog-category">
+                <Icon name={article.icon} />
+                {article.category}
+              </p>
+              <h3>{article.title}</h3>
+              <p class="blog-text">{article.text}</p>
+              <a
+                class="text-link strong"
+                href={blogUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Leer artículo ↗
+              </a>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

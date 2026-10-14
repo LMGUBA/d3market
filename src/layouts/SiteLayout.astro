@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import Icons from '../components/Icons.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ContactMenu from '../components/ContactMenu.astro';
+import ChatBot from '../components/ChatBot.astro';
+import SectionDock from '../components/SectionDock.astro';
+---
+
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="UTF-8" />
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.documentElement.classList.add('fx');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#103FAD" />
+    <meta
+      name="description"
+      content="D3 Market Soluciones: páginas web, tiendas virtuales, redes sociales, diseño y contenido audiovisual. Desde Huancayo para todo el Perú. Cuéntanos tu proyecto."
+    />
+    <meta
+      property="og:title"
+      content="D3 Market Soluciones | Tu marca, más lejos"
+    />
+    <meta
+      property="og:description"
+      content="Diseño, estrategia y soluciones digitales a la medida de tu negocio. Conoce nuestros servicios y planes."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://d3market-landing.sillywasp6.chatgpt.site"
+    />
+    <meta
+      property="og:image"
+      content="https://d3market-landing.sillywasp6.chatgpt.site/assets/hero-dispositivos.webp"
+    />
+    <title>D3 Market Soluciones | Tu marca, más lejos</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link
+      rel="preload"
+      href="/assets/manrope-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+  <body>
+    <Icons />
+    <a class="skip-link" href="#contenido">
+      Ir al contenido
+    </a>
+    <SiteHeader />
+    <SectionDock />
+    <main id="contenido">
+      <slot />
+    </main>
+    <SiteFooter />
+    <ContactMenu />
+    <ChatBot />
+  </body>
+</html>

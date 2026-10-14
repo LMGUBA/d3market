@@ -1,0 +1,67 @@
+---
+import { directory, email, whatsapp } from '../data/site.js';
+
+const companyLinks = [
+  { href: '#nosotros', label: 'Nosotros' },
+  { href: '#servicios', label: 'Nuestros servicios' },
+  { href: '#promociones-web', label: 'Promociones web' },
+  { href: '#contacto', label: 'Contáctanos' },
+  { href: '#blog', label: 'Blog' },
+];
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <a
+        class="footer-logo"
+        href="#inicio"
+        aria-label="D3 Market Soluciones, volver al inicio"
+      >
+        <img
+          src="/assets/logo-d3.webp"
+          alt="D3 Market Soluciones"
+          width="400"
+          height="126"
+          loading="lazy"
+        />
+      </a>
+      <a href={`mailto:${email}`}>{email}</a>
+      <p>Huancayo · Atención a todo el Perú</p>
+    </div>
+    <nav class="footer-directory" aria-label="Directorio de servicios">
+      {directory.map((group) => (
+        <div>
+          <h2>{group.title}</h2>
+          <ul>
+            {group.items.map((item) => (
+              <li>
+                <a
+                  href={whatsapp(item)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {item}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div>
+        <h2>D3 Market</h2>
+        <ul>
+          {companyLinks.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+    <p class="footer-copy">
+      © <span id="year">{new Date().getFullYear()}</span> D3 Market Soluciones.
+      Todos los derechos reservados.
+    </p>
+  </div>
+</footer>

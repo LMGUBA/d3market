@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+
+const points = [
+  {
+    icon: 'map-pin',
+    title: 'De Huancayo a todo el Perú',
+    text: 'Trabajamos con empresas de diferentes regiones.',
+  },
+  {
+    icon: 'users-round',
+    title: 'Un enfoque individual',
+    text: 'Cada proyecto parte de las necesidades de tu negocio.',
+  },
+  {
+    icon: 'layers',
+    title: 'Una presencia completa',
+    text: 'Web, redes, diseño y contenido audiovisual.',
+  },
+];
+---
+
+<section class="about" id="nosotros" aria-labelledby="about-title">
+  <div class="container about-inner">
+    <div class="about-story">
+      <p class="eyebrow">Nosotros</p>
+      <h2 id="about-title" class="title-xl">
+        Somos D3 Market <br />
+        Soluciones.
+      </h2>
+      <p class="lead">
+        Una agencia de marketing digital que acompaña a empresas de todo el
+        Perú. Implementamos proyectos de acuerdo con el rubro de cada negocio y
+        con un enfoque individual para cada cliente.
+      </p>
+      <a class="text-link strong" href="#servicios">
+        Conoce cómo podemos ayudarte ↗
+      </a>
+    </div>
+    <ul class="about-points">
+      {points.map((point) => (
+        <li>
+          <Icon name={point.icon} />
+          <div>
+            <h3>{point.title}</h3>
+            <p>{point.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,153 @@
+<section
+  class="services section"
+  id="servicios"
+  aria-labelledby="services-title"
+>
+  <div class="container">
+    <div class="section-heading">
+      <h2 id="services-title">
+        Todo lo que tu marca
+        <br />
+        necesita para <span>destacar.</span>
+      </h2>
+      <p>
+        Reunimos creatividad y soluciones digitales en un solo lugar. Elige un
+        servicio y descubre por dónde empezar.
+      </p>
+    </div>
+    <div class="service-explorer">
+      <div
+        class="service-tabs"
+        role="tablist"
+        aria-label="Explorar servicios"
+        aria-orientation="vertical"
+      >
+        <button
+          class="service-tab active"
+          type="button"
+          role="tab"
+          id="tab-web"
+          aria-selected="true"
+          aria-controls="service-panel"
+          tabindex="0"
+          data-service="web"
+        >
+          <svg class="icon">
+            <use href="#web" />
+          </svg>
+          <span>
+            Páginas web<small>Tu negocio, siempre conectado</small>
+          </span>
+          <svg class="icon tab-arrow">
+            <use href="#arrow-up" />
+          </svg>
+        </button>
+        <button
+          class="service-tab"
+          type="button"
+          role="tab"
+          id="tab-social"
+          aria-selected="false"
+          aria-controls="service-panel"
+          tabindex="-1"
+          data-service="social"
+        >
+          <svg class="icon">
+            <use href="#social" />
+          </svg>
+          <span>
+            Redes sociales<small>Haz que tu marca se escuche</small>
+          </span>
+          <svg class="icon tab-arrow">
+            <use href="#arrow-up" />
+          </svg>
+        </button>
+        <button
+          class="service-tab"
+          type="button"
+          role="tab"
+          id="tab-design"
+          aria-selected="false"
+          aria-controls="service-panel"
+          tabindex="-1"
+          data-service="design"
+        >
+          <svg class="icon">
+            <use href="#design" />
+          </svg>
+          <span>
+            Diseño gráfico<small>Una identidad que se reconoce</small>
+          </span>
+          <svg class="icon tab-arrow">
+            <use href="#arrow-up" />
+          </svg>
+        </button>
+        <button
+          class="service-tab"
+          type="button"
+          role="tab"
+          id="tab-video"
+          aria-selected="false"
+          aria-controls="service-panel"
+          tabindex="-1"
+          data-service="video"
+        >
+          <svg class="icon">
+            <use href="#video" />
+          </svg>
+          <span>
+            Audiovisual<small>Historias que conectan</small>
+          </span>
+          <svg class="icon tab-arrow">
+            <use href="#arrow-up" />
+          </svg>
+        </button>
+      </div>
+      <div
+        class="service-panel"
+        id="service-panel"
+        role="tabpanel"
+        aria-labelledby="tab-web"
+        tabindex="0"
+      >
+        <div class="service-art">
+          <img
+            id="service-image"
+            src="/assets/web-showcase.png"
+            alt="Ejemplo de diseño web adaptable publicado por D3 Market Soluciones"
+            width="1024"
+            height="580"
+            loading="lazy"
+          />
+          <span id="service-art-label">Pensada para cada pantalla</span>
+        </div>
+        <div class="service-panel-copy">
+          <div>
+            <h3 id="service-title">Una web a la altura de tu negocio.</h3>
+            <p id="service-description">
+              Presenta tus servicios con una página web empresarial o lleva tus
+              productos a una tienda virtual. Diseñamos tu presencia digital
+              según lo que tu empresa necesita.
+            </p>
+            <ul class="service-tags" id="service-tags">
+              <li>Web empresarial</li>
+              <li>Tienda virtual</li>
+              <li>Aula virtual</li>
+            </ul>
+          </div>
+          <a
+            class="round-link"
+            id="service-link"
+            href="#contacto"
+            data-interest="Páginas web"
+            aria-label="Consultar por páginas web"
+          >
+            <svg class="icon">
+              <use href="#arrow-up" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

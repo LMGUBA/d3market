@@ -1,0 +1,35 @@
+---
+import { whatsapp } from '../data/site.js';
+---
+
+<section class="brand-band" aria-labelledby="brand-title">
+  <div class="container brand-inner">
+    <div class="brand-media">
+      <img
+        src="/assets/marca-dispositivos.webp"
+        alt="Sitio web de una empresa diseñado por D3 Market, mostrado en laptop, tablet y celulares"
+        width="700"
+        height="431"
+        loading="lazy"
+      />
+    </div>
+    <div class="brand-copy">
+      <h2 id="brand-title" class="title-md">
+        Una marca consistente. <br />
+        En cada punto de contacto.
+      </h2>
+      <p class="lead">
+        Diseñamos tu web, tus publicaciones y tus materiales comerciales con una
+        misma dirección visual. Cada pieza cuenta la historia de tu empresa.
+      </p>
+      <a
+        class="text-link strong"
+        href={whatsapp('identidad y presencia de marca')}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Conversemos sobre tu marca ↗
+      </a>
+    </div>
+  </div>
+</section>

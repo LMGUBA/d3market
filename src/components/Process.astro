@@ -1,0 +1,33 @@
+---
+const steps = [
+  {
+    title: 'Te escuchamos',
+    text: 'Conocemos tu negocio, tus objetivos y lo que necesitas comunicar.',
+  },
+  {
+    title: 'Definimos la propuesta',
+    text: 'Acordamos contigo el servicio, el alcance y la dirección del diseño.',
+  },
+  {
+    title: 'Creamos contigo',
+    text: 'Desarrollamos las piezas y revisamos los detalles antes de entregarlas.',
+  },
+];
+---
+
+<section class="process" id="proceso" aria-labelledby="process-title">
+  <div class="container">
+    <h2 id="process-title" class="title-lg">
+      De tu idea a una presencia digital.
+    </h2>
+    <ol class="steps">
+      {steps.map((step, index) => (
+        <li>
+          <span class="step-number">{String(index + 1).padStart(2, '0')}</span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
