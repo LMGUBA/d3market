@@ -29,12 +29,14 @@ try {
 }
 
 function openChat() {
+  fabToggle?.setAttribute('aria-expanded', 'true');
   panel.hidden = false;
   requestAnimationFrame(() => panel.classList.add('is-open'));
   input.focus();
 }
 
 function closeChat() {
+  fabToggle?.setAttribute('aria-expanded', 'false');
   panel.classList.remove('is-open');
   panel.addEventListener(
     'transitionend',
@@ -154,7 +156,7 @@ input.addEventListener('input', () => {
   input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
 });
 
-document.addEventListener('contact:chatbot', openChat);
+fabToggle?.addEventListener('click', () => panel.hidden || !panel.classList.contains('is-open') ? openChat() : closeChat());
 closeButton.addEventListener('click', closeChat);
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !panel.hidden) closeChat();

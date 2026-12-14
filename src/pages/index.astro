@@ -1,28 +1,61 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
-import Hero from '../components/Hero.astro';
-import About from '../components/About.astro';
-import Services from '../components/Services.astro';
-import Brand from '../components/Brand.astro';
-import Plans from '../components/Plans.astro';
-import Process from '../components/Process.astro';
-import Blog from '../components/Blog.astro';
-import Contact from '../components/Contact.astro';
+import ChatBot from '../components/ChatBot.astro';
+import Icons from '../components/Icons.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/chat.css';
+const servicios = [
+ ['Desarrollo Web Profesional','Páginas web modernas y adaptadas a cada pantalla.'],
+ ['Tiendas Virtuales','Plataformas de comercio electrónico para vender tus productos.'],
+ ['Desarrollo de Sistemas a Medida','Software personalizado para gestionar y optimizar tus procesos.'],
+ ['Desarrollo de Aplicaciones Móviles','Aplicaciones que conectan tu negocio con sus clientes.'],
+ ['Marketing Digital','Estrategias para aumentar tu visibilidad y captar clientes.'],
+ ['Landing Page','Páginas para campañas, lanzamientos y captación de clientes.'],
+ ['Producción Audiovisual','Videos corporativos, fotografía y contenido para tu marca.'],
+ ['IA y Automatización','Chatbots, asistentes virtuales y automatización de procesos.']
+];
+const consulta = (tema:string) => 'https://wa.me/51940013168?text='+encodeURIComponent('Hola D3, quisiera información sobre '+tema+'.');
+const ventajas = [['◎','Cobertura nacional','Atendemos empresas en todo el Perú.'],['◉','Clientes internacionales','Proyectos para empresas de Latinoamérica.'],['↗','Soluciones a medida','Tecnología adaptada a tu negocio.'],['♧','Asesoría especializada','Te acompañamos en cada etapa.']];
 ---
+<!doctype html><html lang="es-PE"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>D3 Market Soluciones | Marketing digital y desarrollo de software en Perú</title><meta name="description" content="Desarrollo web, software a medida, aplicaciones y marketing digital desde Huancayo para todo el Perú."/></head><body>
+<aside>Chilca, Huancayo, Junín – Perú　 ·　 Lun – Sáb 9:00 a.m. – 6:00 p.m.　 ·　 <a href="tel:+51940013168">+51 940 013 168</a>　 ·　 <a href="mailto:ventas@d3marketsoluciones.com">ventas@d3marketsoluciones.com</a></aside>
+<header><a href="#inicio"><img width="210" src="/assets/logo-d3.webp" alt="D3 Market Soluciones"/></a><nav>{[['Inicio','#inicio'],['Nosotros','#nosotros'],['Servicios','#servicios'],['Productos','#productos'],['Portafolio','#portafolio'],['Contacto','#contacto']].map(([t,h])=><a href={h}>{t}</a>)}</nav><a class="btn green" href={consulta('sus servicios')}>Hablemos por WhatsApp</a></header>
+<main id="inicio"><section class="hero"><div><small>Tecnología + Creatividad + Innovación</small><h1>Marketing digital y desarrollo de software <em>en Perú</em></h1><strong>Transformamos tu negocio con tecnología.</strong><p>Desarrollamos páginas web, aplicaciones móviles, sistemas a medida y estrategias de marketing digital para tu empresa.</p><a class="btn" href={consulta('una cotización')}>Solicita una cotización →</a> <a class="outline" href="#servicios">Conoce nuestros servicios</a></div><img src="/assets/portada/robot.webp" alt="D3Bot saluda frente a un paisaje andino."/></section>
+<div class="wrap"><div class="beneficios">{ventajas.map(([i,t,d])=><article><b aria-hidden="true">{i}</b><div><h3>{t}</h3>{d}</div></article>)}</div>
+<section id="servicios"><div class="intro"><label>Nuestras soluciones</label><h2>Servicios de marketing digital, software y tecnología</h2><p>Soluciones digitales para el crecimiento y la productividad de tu empresa.</p></div><div class="grid">{servicios.map(([t,d],i)=><article class="card"><img src={'/assets/portada/'+i+'.webp'} alt=""/><div><h3>{t}</h3><p>{d}</p><a href={consulta(t)} aria-label={'Consultar sobre '+t}>Consultar →</a></div></article>)}</div></section>
+<div class="pair" id="productos"><article class="panel blue"><img src="/assets/portada/software.webp" alt="Panel de gestión empresarial"/><label>Desarrollo de software</label><h2>Creamos tecnología que transforma tu empresa</h2><ul><li>Sistemas de gestión empresarial</li><li>Sistemas de ventas e inventarios</li><li>Plataformas web personalizadas</li><li>Aplicaciones móviles para negocios</li><li>Paneles de control y reportes</li></ul><a class="btn" href={consulta('software a medida')}>Cotiza tu proyecto →</a></article>
+<article class="panel purple"><img src="/assets/portada/moradito.webp" alt="Moradito anunciando un pago de veinte soles"/><label>Nuestro producto</label><h2>MORADITO</h2><h3>Tus yapeos en voz, al instante.</h3><p>Escucha quién realizó el pago y cuánto recibiste sin tener que mirar tu celular.</p><ul><li>Notificaciones de Yape por voz</li><li>Anuncio del nombre y monto</li><li>Funciona en segundo plano</li></ul><a class="btn violet" href={consulta('Moradito')}>Conoce Moradito →</a></article></div>
+<div class="pair" id="nosotros"><article class="panel light"><img src="/assets/portada/empresa.webp" alt="Ilustración arquitectónica de una oficina en los Andes."/><label>Sobre nosotros</label><h2>Transformamos ideas en oportunidades digitales</h2><p>Somos una empresa peruana especializada en marketing digital y desarrollo de software.</p><a href={consulta('mi empresa')}>Conversa con nosotros →</a></article><article class="panel light"><label>¿Por qué elegirnos?</label><div class="reasons">{['Estrategias personalizadas','Equipo especializado','Orientación a resultados','Acompañamiento constante'].map((t,i)=><div><b>{['◎','✦','↗','◉'][i]}</b>{t}</div>)}</div></article></div>
+<section class="portfolio blue" id="portafolio"><img src="/assets/portada/proyectos.webp" alt="Diseño de un sitio para escritorio y móvil"/><div><label>Nuestro portafolio</label><h2>Proyectos que generan resultados reales</h2><p>Conoce los trabajos desarrollados para empresas de diferentes sectores.</p><a class="btn" href={consulta('el portafolio de proyectos')}>Solicitar portafolio →</a></div></section>
+<section class="sectors"><label>Sectores que atendemos</label><h2>Soluciones digitales para diferentes sectores</h2><div>{['Empresas e industrias','Constructoras e inmobiliarias','Clínicas y salud','Educación','Restaurantes y hoteles','Comercios y tiendas','Profesionales independientes','Emprendedores'].map(t=><a href={consulta('soluciones para '+t.toLowerCase())}>{t}</a>)}</div></section></div></main>
+<footer id="contacto">
+  <div class="footer-inner">
+    <div><a href="#inicio" aria-label="D3 Market Soluciones, volver al inicio"><img src="/assets/logo-d3.webp" width="190" alt="D3 Market Soluciones"/></a><p>Chilca, Huancayo, Junín · Perú</p></div>
+    <address><strong>Contacto</strong><a href="tel:+51940013168">+51 940 013 168</a><a href="mailto:ventas@d3marketsoluciones.com">ventas@d3marketsoluciones.com</a></address>
+  </div>
+</footer>
+<Icons/><button class="contact-fab-toggle" aria-label="Abrir asistente D3Bot" aria-controls="chatbot" aria-expanded="false"><Icon name="bot"/></button><ChatBot/>
+<script>import '../scripts/chatbot.js';</script></body></html>
+<style>
+@font-face{font-family:Manrope;src:url('/assets/manrope-latin.woff2')}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px/1.45 Manrope,Arial,sans-serif;color:#080f30;background:#f4f8ff}a{color:inherit;font-weight:750}a:hover{text-decoration:underline}aside{background:#031d47;color:white;text-align:center;padding:5px;font-size:12px}aside a,nav a,.btn,.outline{text-decoration:none}header{background:white;display:flex;align-items:center;justify-content:space-between;padding:8px max(3%,calc((100% - 1350px)/2));gap:18px}header img{display:block;max-width:100%}nav{display:flex;gap:clamp(8px,1.3vw,20px);font-size:13px;flex-wrap:wrap}.btn,.outline{display:inline-block;padding:8px 17px;border-radius:24px;background:#ffcf16;color:#121327;font-size:13px}.green{background:#087526;color:white}.outline{background:transparent;color:white;border:1px solid}.hero,.blue{background:linear-gradient(120deg,#041839,#024497 65%,#071d52);color:white}.hero{display:grid;grid-template-columns:49% 51%;align-items:center;padding:12px max(1%,calc((100% - 1360px)/2)) 35px}.hero>div{padding:12px 4% 10px 8%}.hero>img{width:100%;mask-image:linear-gradient(90deg,transparent,#000 5%)}small,.hero strong{display:inline-block;border-radius:20px;padding:4px 14px;font-weight:800}small{background:#0069bd}.hero strong{background:#ffd31c;color:#0e1325}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;letter-spacing:-.035em}h1{font-size:clamp(34px,3.65vw,59px);margin:8px 0}em{display:block;color:#ffda23;font-style:normal}.hero p,.panel p,.portfolio p{margin:10px 0}.wrap{max-width:1400px;margin:auto;padding:0 1.4% 18px}.beneficios,.card,.light,.sectors a{background:linear-gradient(white,#eff5fe);box-shadow:0 3px 7px #13366025;border-radius:16px}.beneficios{position:relative;margin:-24px 2% 22px;padding:14px;display:grid;grid-template-columns:repeat(4,1fr)}.beneficios article{display:flex;align-items:center;gap:12px;padding:0 14px;font-size:12px}.beneficios article+article{border-left:1px solid #a6b2c2}.beneficios b,.reasons b{font-size:34px;color:#1244a4}h3{font-size:clamp(16px,1.55vw,23px)}label{display:block;text-transform:uppercase;font-weight:800;color:#163f90;letter-spacing:.1em;font-size:12px}.intro{text-align:center;margin-bottom:14px}h2{font-size:clamp(22px,2.4vw,35px);margin:4px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card{display:flex;align-items:center;padding:13px 9px;gap:6px}.card img{width:43%;border-radius:6px}.card p,.panel p{font-size:13px}.card p{margin:8px 0}.card a,.light a{color:#163c94;font-size:13px}.pair{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-top:20px}.panel,.portfolio{border-radius:17px;padding:23px;overflow:hidden}.panel img{float:right;width:36%;margin-left:12px;border-radius:10px}.blue label{color:#ffdf42}.purple{background:#eee0fa;color:#381365}.purple img{width:28%}.violet{background:#60159b;color:white}.panel li{font-size:13px;margin:4px 0}.panel ul{padding-left:18px}.light h2{font-size:24px}.reasons,.sectors>div{display:flex;align-items:stretch;gap:8px}.reasons div,.sectors a{flex:1;text-align:center;font-size:13px;font-weight:800;padding:12px 4px}.reasons b{display:block;color:#daa000}.portfolio{display:flex;align-items:center;gap:4%;margin:17px 0}.portfolio img{width:25%;border-radius:10px}.sectors a{text-decoration:none}.sectors h2{font-size:23px}@media(max-width:900px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center}.grid{grid-template-columns:repeat(2,1fr)}.pair{grid-template-columns:1fr}.sectors>div{display:grid;grid-template-columns:repeat(4,1fr)}}@media(max-width:620px){header img{width:145px}aside{font-size:10px}.hero{grid-template-columns:1fr}.hero>div{padding:18px}.hero>img{max-height:270px;object-fit:contain}.beneficios{grid-template-columns:1fr 1fr;gap:14px}.beneficios article{padding:0;border:0!important}.grid{grid-template-columns:1fr}.card img{width:95px}.wrap{padding-inline:12px}.reasons{flex-wrap:wrap}.reasons div{flex-basis:45%}.sectors>div{grid-template-columns:repeat(2,1fr)}.portfolio{display:block}.portfolio img{width:45%}.hero .outline{margin-top:6px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-<SiteLayout>
-  <Hero />
-  <About />
-  <Services />
-  <Brand />
-  <Plans />
-  <Process />
-  <Blog />
-  <Contact />
-</SiteLayout>
-
-<script>
-  import '../scripts/landing.js';
-  import '../scripts/effects.js';
-  import '../scripts/chatbot.js';
-</script>
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:1.5%;overflow:hidden}
+.hero>img{aspect-ratio:3/2;object-fit:cover;max-height:470px}
+.grid{align-items:stretch;gap:16px}
+.card{flex-direction:column;align-items:stretch;padding:16px;gap:14px;background:white}
+.card img{width:100%;height:clamp(130px,13vw,190px);object-fit:contain}
+.card>div{display:flex;flex:1;flex-direction:column}
+.card a{margin-top:auto;align-self:flex-start}
+.panel img{width:42%;aspect-ratio:1/1;object-fit:cover}
+.purple img{width:32%;aspect-ratio:2/3;object-fit:contain}
+.portfolio img{width:32%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:620px){.hero{grid-template-columns:1fr}.hero>img{width:100%;max-height:none;aspect-ratio:3/2}.card{flex-direction:row;align-items:center}.card img{width:34%;height:auto;aspect-ratio:1}.panel img{width:39%}.purple img{width:31%}.portfolio img{width:100%;margin-bottom:14px}}
+footer{background:white;border-top:1px solid #d8e2ef;color:#10274c}
+.footer-inner{max-width:1280px;margin:auto;padding:32px clamp(88px,8vw,130px) 32px clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.footer-inner img{display:block;height:auto;max-width:100%}
+.footer-inner p{margin:8px 0 0;color:#405675;font-size:13px}
+.footer-inner address{display:grid;gap:4px;font-style:normal;min-width:0}
+.footer-inner address a{color:#154081;text-decoration:none;overflow-wrap:anywhere}
+.footer-inner address a:hover{text-decoration:underline}
+@media(max-width:620px){.footer-inner{align-items:flex-start;flex-direction:column;padding:26px 20px 85px}}
+header>a:first-child img{height:auto;max-width:min(210px,40vw)}
+</style>
